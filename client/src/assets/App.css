@@ -1,0 +1,23 @@
+
+
+.login-page{
+
+  display: flex;
+  justify-content: center; /* Horizontal centering */
+  align-items: center;
+  height: 100vh; 
+}
+
+.form-allign{
+  display: flex;
+  align-items: flex-start;
+}
+
+.button-allign{
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+
+  display: flex;
+
+  justify-content: flex-start; 
+}
