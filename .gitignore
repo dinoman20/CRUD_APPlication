@@ -1,2 +1,5 @@
 #Ignore environment
 .env
+
+#Ignore Node Modules
+node_modules

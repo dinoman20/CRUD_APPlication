@@ -14,6 +14,7 @@ function App() {
       <Route path="/" element={<Login />} />
       <Route path="/Inventory" element={<Inventory />} />
       <Route path="/Create-Account" element={<Account />} />
+      <Route path= "*" element={<h1>404 page not found!</h1>}/>
     </Routes>
   )
 }
