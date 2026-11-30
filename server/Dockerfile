@@ -3,11 +3,11 @@ FROM node:22-alpine
 WORKDIR /server
 
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install
+COPY --chown=node:node . .
 
-COPY . .
-
+ENV NODE_ENV=production
 EXPOSE 9000
 
-CMD [ "npm", "run", "dev" ]
+CMD [ "node", "index.js" ]

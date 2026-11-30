@@ -5,15 +5,17 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port:8000,
+    port: 8000,
     strictPort: true,
     host: true,
-    origin: "http://0.0.0",
     proxy: {
       '/api':{
         target: process.env.VITE_API_TARGET ||'http://localhost:9000',
         changeOrigin: true
       }
     },
+  },
+  build: {
+    outDir: 'dist',
   },
 });

@@ -27,6 +27,7 @@ const PrivateRoutes = () => {
                     headers: {
                         Authorization: `Bearer ${token}`
                     },
+                    withCredentials: true,
                 });
                 if(mount){
                     setVerify(resposne.status === 200);
@@ -47,8 +48,10 @@ const PrivateRoutes = () => {
                                 method: "get",
                                 url: `/api/validate/${userID}`,
                                 headers: {
-                                    Authorization: `Bearer ${newToken}`
-                                }
+                                    Authorization: `Bearer ${newToken}`,
+                                    
+                                },
+                                withCredentials: true,
                             });
                             if(mount){
                                 setVerify(resposne.status === 200);
@@ -75,7 +78,7 @@ const PrivateRoutes = () => {
         }
         verifyaccess();
         
-    }, []);
+    }, [userID]);
 
     if (loading) {
         return <div>Loading...</div>;

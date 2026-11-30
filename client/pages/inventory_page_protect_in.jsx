@@ -10,7 +10,7 @@ export default function Inventory_Access_in(){
         description: "",
         quanity: 0
     });
-    const token = localStorage.getItem('token');
+    
     let navigate = useNavigate()
     const handleChange = (e) => {
         const { name, value} = e.target;
@@ -22,7 +22,7 @@ export default function Inventory_Access_in(){
 
     const handlesubmit = async(e) => {
         e.preventDefault();
-
+        const token = localStorage.getItem('token');
         try{
             await axios({
                 method: "post",
@@ -31,6 +31,7 @@ export default function Inventory_Access_in(){
                     "Content-Type" : "application/json",
                     Authorization: `Bearer ${token}`
                 },
+                withCredentials: true,
                 data: {
                     formData
                 }

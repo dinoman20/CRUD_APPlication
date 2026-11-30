@@ -1,13 +1,18 @@
-FROM node:22-alpine
+FROM node:22-alpine as builder
 
 WORKDIR /client
 
 COPY package*.json ./
-
-RUN npm install
+RUN npm ci
 
 COPY . .
+RUN npm run build
 
-EXPOSE 8000
+FROM nginx:alpine
 
-CMD [ "npm", "run", "dev" ]
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /client/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

@@ -13,7 +13,7 @@ export default function Detail(){
         .then(res => res.data.rows)
         .then(data => setdata(data))
         .catch(err => console.error("error", err));
-    }, []);
+    }, [id, item]);
 
     return(
         <>

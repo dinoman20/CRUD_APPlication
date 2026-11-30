@@ -6,13 +6,12 @@ import pool from "./db.config.js";
 import {authen , authori} from "./authen.js"
 const app = express();
 
-const port = process.env.PORT ;
+const port = process.env.PORT || 9000;
 app.use(express.json());
 app.use(cookieparser());
 
 const Input_User = async(req,res) => {
 
-    //console.log('Received POST Data:', req.body);
     const First_Name = req.body.formData.Fname;
     const Last_Name = req.body.formData.Lname;
     const Username = req.body.formData.Username;
@@ -22,8 +21,6 @@ const Input_User = async(req,res) => {
     const text = `INSERT INTO users (First_Name, Last_Name, Username, password) VALUES ($1, $2, $3, crypt($4, gen_salt('bf'))) RETURNING id;`;
 
     try{
-        //const result = await pool.query('SELECT * FROM USERS');
-        //console.log(result.rows[0]);
         const result = await pool.query(text, values);
         const payload = {
             userID: result.rows[0].id,
@@ -235,7 +232,5 @@ app.patch('/api/records/:id',authen,authori,update_inventory);
 app.delete('/api/records/:id',authen,authori,delete_record);
 
 app.listen(port, () => {
-    //files();
-    console.log(`Server listening on the port  ${port}`);
-})
-
+  console.log(`Server listening on port ${port}`);
+});

@@ -10,7 +10,7 @@ export default function Inventory(){
     const { id } = useParams();
     const [editing,setedit] = useState(false);
     const navigate = useNavigate()
-    const token = localStorage.getItem('token');
+    
     const formatdesc = (text) => {
         return text.slice(0, 100) + "...";
     };
@@ -29,6 +29,7 @@ export default function Inventory(){
         navigate('/');
     }
     const handleEnter = async(row, field) => {
+        const token = localStorage.getItem('token');
         const rowkey = `${row.userid}-${row.item}-${field}`;
 
         const value = draft[rowkey];
@@ -63,7 +64,7 @@ export default function Inventory(){
 
     };
     const handleDelete = async(row) =>{
-
+        const token = localStorage.getItem('token');
         try{
             await axios({
                 method: "delete",
@@ -72,6 +73,7 @@ export default function Inventory(){
                     "Content-Type" : "application/json",
                     Authorization: `Bearer ${token}`
                 },
+                withCredentials: true,
                 data: {
                     user: row.userid,
                     item: row.item

@@ -8,7 +8,6 @@ export default function Home(){
     const [udata, setudata] = useState([]);
     const [LoggedIn, setLoggedIn] = useState(() => Boolean(localStorage.getItem('token')));
     const [user] = useState(() => localStorage.getItem('user'));
-    const [selectdid,setid] = useState("");
     const navigate = useNavigate()
     const formatdesc = (text) => {
         return text.slice(0, 100) + "...";

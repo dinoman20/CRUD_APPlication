@@ -15,7 +15,7 @@ export default function Inventory(){
         .then(res => res.data.rows)
         .then(data => setData(data))
         .catch(err => console.error("error", err));
-    }, []);
+    }, [id]);
     const detail_page = (data) =>{
 
         navigate(`/detail/${data.userid}/${data.item}`);

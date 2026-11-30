@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import axios from "axios"
 import '/src/assets/App.css'
-import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
 
 
@@ -32,6 +32,7 @@ function Login(){
                     headers: {
                         "Content-Type" : "application/json",
                     },
+                    withCredentials: true,
                     data: {
                         formData
                     }
