@@ -8,10 +8,10 @@ export default defineConfig({
     port:8000,
     strictPort: true,
     host: true,
-    origin: "http://0.0.0.0:8080",
+    origin: "http://0.0.0",
     proxy: {
       '/api':{
-        target: 'http://localhost:9000',
+        target: process.env.VITE_API_TARGET ||'http://localhost:9000',
         changeOrigin: true
       }
     },
