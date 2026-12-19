@@ -4,9 +4,11 @@ Docker Engine and Docker Compose v2
 Free host ports: 8000, 9000, and 5432
 
 Create own local .env file from .env.example
-1 - cp ./server/.env.example ./server/.env
-2 - edit .env for keys
+1 - cp .env.example .env
+2 - edit .env for database credentials and secrets
 
 Start stack
-3 - docker compose up -d --build # starts and builds the containers
+3 - docker compose up -d --build # builds and starts the containers in the background remove -d to see it built
 4 - docker compose ps # verify the services are running
+
+#if issues with database involving password run docker compose down -v and start again to reinitialize the volume
