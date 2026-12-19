@@ -4,7 +4,7 @@ Docker Engine and Docker Compose v2
 Free host ports: 8000, 9000, and 5432
 
 Create own local .env file from .env.example
-1 - copy ./server/.env.example to ./server/.env
+1 - cp ./server/.env.example ./server/.env
 2 - edit .env for keys
 
 Start stack
