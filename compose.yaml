@@ -22,7 +22,7 @@ services:
     ports:
       - "9000:9000"
     env_file:
-      - ./server/.env
+      - ./server/.env.example
     environment:
       - NODE_ENV=development
       - POSTGRES_HOST=db
@@ -45,7 +45,7 @@ services:
     container_name: postgres-container
     restart: always
     env_file:
-      - ./server/.env
+      - ./server/.env.example
     ports:
       - "5432:5432"
     environment:
