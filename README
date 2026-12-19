@@ -1,0 +1,12 @@
+Prerequisites
+
+Docker Engine and Docker Compose v2
+Free host ports: 8000, 9000, and 5432
+
+Create own local .env file from .env.example
+1 - copy ./server/.env.example to ./server/.env
+2 - edit .env for keys
+
+Start stack
+3 - docker compose up -d --build # starts and builds the containers
+4 - docker compose ps # verify the services are running

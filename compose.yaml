@@ -22,7 +22,7 @@ services:
     ports:
       - "9000:9000"
     env_file:
-      - ./server/.env.example
+      - ./server/.env
     environment:
       - NODE_ENV=development
       - POSTGRES_HOST=db
@@ -45,7 +45,7 @@ services:
     container_name: postgres-container
     restart: always
     env_file:
-      - ./server/.env.example
+      - ./server/.env
     ports:
       - "5432:5432"
     environment:
@@ -54,6 +54,7 @@ services:
       - POSTGRES_DB=${POSTGRES_DB:-Inventorydb}
     volumes:
       - Inventory_db:/var/lib/postgresql
+      - ./db/inventorydb_schema.sql:/docker-entrypoint-initdb.d/01-inventorydb_schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U myuser -d Inventorydb"]
       interval: 5s
@@ -69,4 +70,3 @@ networks:
 
 volumes:
   Inventory_db:
-    external: true
